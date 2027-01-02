@@ -1,16 +1,18 @@
 # NAPM-Repo
 
-Package repository for NAPM — Native Android Package Manager.
+[![License: WTFPL](https://img.shields.io/badge/License-WTFPL-brightgreen.svg)](LICENSE)
+[![Packages](https://img.shields.io/badge/Packages-40%2B-blue.svg)]()
 
-Every package is a `.tar.gz` archive stored in `packages/`,
-downloaded by `napm install <pkg>` from:
+Package repository for **[NAPM](https://github.com/vaccreate/NAPM-Project)** — Native Android Package Manager.
+
+Every package is a `.tar.gz` archive stored in `packages/`, downloaded by `napm install <pkg>` from:
 
     https://raw.githubusercontent.com/vaccreate/NAPM-Repo-sha1/main/packages/<pkg>.tar.gz
 
 ## Available packages
 
 | Package | Description |
-|---|---|
+|---------|-------------|
 | `2048` | Terminal 2048 game |
 | `7zz` | 7-Zip archiver (static) |
 | `bash` | GNU Bash (static) |
@@ -77,39 +79,33 @@ Optional directories:
     ├── etc/     # config files, terminfo
     └── share/   # data files
 
-`napm install` extracts the archive to `/data/local/tmp/napm/<pkg>/`
-and symlinks `bin/*` into `/data/local/tmp/napm/bin/`.
+`napm install` extracts the archive to `/data/local/tmp/napm/<pkg>/` and symlinks `bin/*` into `/data/local/tmp/napm/bin/`.
 
 ## Adding a package
 
-1. Build or obtain a native ARM64 binary (Android NDK / Bionic).
+1. Build or obtain a native **ARM64** binary (Android NDK / Bionic).
 2. Pack it:
 
-       mkdir -p <pkg>/bin
-       cp <binary> <pkg>/bin/<pkg>
-       chmod +x <pkg>/bin/<pkg>
-       tar -czf packages/<pkg>.tar.gz <pkg>/
+    mkdir -p <pkg>/bin
+    cp <binary> <pkg>/bin/<pkg>
+    chmod +x <pkg>/bin/<pkg>
+    tar -czf packages/<pkg>.tar.gz <pkg>/
 
 3. Commit and push `packages/<pkg>.tar.gz`.
 
 ### Requirements
 
-- Binary must be ARM64 (aarch64)
-- Must run on Android Bionic (not glibc)
-- Prefer static linking or only `libc.so` dependencies
-- Packages with extra libraries must include `lib/` and be launched
-  with `LD_LIBRARY_PATH` if needed
+- Binary must be **ARM64 (aarch64)**
+- Must run on **Android Bionic** (not glibc)
+- Prefer **static linking** or only `libc.so` dependencies
+- Packages with extra libraries must include `lib/` and be launched with `LD_LIBRARY_PATH` if needed
 
 ## Notes on specific packages
 
-- `cmus` — requires `CMUS_LIB_DIR=<pkg_dir>/lib` and
-  `CMUS_HOME=<pkg_dir>/config` when launching.
-- `tmux`, `vim` — may require `TERMINFO` pointing to a valid
-  terminfo database.
-- `tshark` — capture requires root and writing to a directory
-  allowed by SELinux (`/data/local/tmp/napm/tshark/` works,
-  `/sdcard` does not).
+- `cmus` — requires `CMUS_LIB_DIR=<pkg_dir>/lib` and `CMUS_HOME=<pkg_dir>/config` when launching.
+- `tmux`, `vim` — may require `TERMINFO` pointing to a valid terminfo database.
+- `tshark` — capture requires root and writing to a directory allowed by SELinux (`/data/local/tmp/napm/tshark/` works, `/sdcard` does not).
 
 ## License
 
-WTFPL — do what the fuck you want to.
+[WTFPL](LICENSE) — do what the fuck you want to.
